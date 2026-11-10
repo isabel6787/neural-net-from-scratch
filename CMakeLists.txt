@@ -16,6 +16,10 @@ add_compile_options(-Wall -Wextra -Wpedantic)
 # Core library: all the neural network code lives here 
 add_library(nn_core
   src/Matrix.cpp
+  src/Activations.cpp
+  src/MnistLoader.cpp
+  src/Layer.cpp
+  src/Network.cpp
 )
 target_include_directories(nn_core PUBLIC include)
 
@@ -36,6 +40,8 @@ FetchContent_MakeAvailable(googletest)
 enable_testing()
 add_executable(unit_tests
   tests/test_matrix.cpp
+  tests/test_mnist_loader.cpp
+  tests/test_network.cpp
 )
 target_link_libraries(unit_tests PRIVATE nn_core GTest::gtest_main)
 
