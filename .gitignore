@@ -1,0 +1,11 @@
+#Compiled files. The computer can always remake these
+build/ 
+#The MNIST images. They’re big, and anyone can download them
+data/
+#Saved models
+*.bin
+#Settings from code editor(me)
+.vscode/
+.idea/
+#A hidden file Macs create in every folder
+.DS_Store
