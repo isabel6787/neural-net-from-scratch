@@ -12,7 +12,7 @@ endif()
 # Show warnings
 add_compile_options(-Wall -Wextra -Wpedantic)
 
-# Core library: all the neural network code lives here 
+# Core library: all the neural network code lives here
 add_library(nn_core
   src/Matrix.cpp
   src/Activations.cpp
@@ -21,10 +21,11 @@ add_library(nn_core
   src/Network.cpp
   src/Loss.cpp
   src/Trainer.cpp
+  src/ModelIO.cpp
 )
 target_include_directories(nn_core PUBLIC include)
 
-#  Main program 
+# Main program
 add_executable(nn_app src/main.cpp)
 target_link_libraries(nn_app PRIVATE nn_core)
 
@@ -44,6 +45,7 @@ add_executable(unit_tests
   tests/test_mnist_loader.cpp
   tests/test_network.cpp
   tests/test_training.cpp
+  tests/test_modelio.cpp
 )
 target_link_libraries(unit_tests PRIVATE nn_core GTest::gtest_main)
 

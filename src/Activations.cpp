@@ -37,7 +37,7 @@ Matrix derivative(Activation kind, const Matrix& z) {
         case Activation::Softmax:
             throw std::logic_error("Softmax derivative is handled together with the loss");
     }
-    return z;  // unreachable
+    return z;  // not reachable
 }
 
 Matrix apply(Activation kind, const Matrix& z) {
@@ -49,4 +49,4 @@ Matrix apply(Activation kind, const Matrix& z) {
     return z;  // unreachable, keeps the compiler happy
 }
 
-}  // namespace activations
+}  

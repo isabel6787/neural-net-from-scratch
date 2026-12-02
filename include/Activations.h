@@ -13,7 +13,7 @@ enum class Activation {
 namespace activations {
 
 double sigmoid(double x);
-double sigmoidDerivative(double x);   // derivative at x, needed for backprop (Milestone 3)
+double sigmoidDerivative(double x);   // derivative at x, needed for backprop
 double relu(double x);
 double reluDerivative(double x);
 

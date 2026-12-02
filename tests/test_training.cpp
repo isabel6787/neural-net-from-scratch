@@ -10,7 +10,7 @@
 #include "Network.h"
 #include "Trainer.h"
 
-// ---------- Loss ----------
+// Loss 
 
 TEST(LossTest, OneHot) {
     Matrix t = loss::oneHot(3);
@@ -32,7 +32,7 @@ TEST(LossTest, CrossEntropyNeverInfinite) {
     EXPECT_TRUE(std::isfinite(loss::crossEntropy(p, 0)));
 }
 
-// ---------- Activation slopes ----------
+//  Activation slopes -
 
 TEST(DerivativeTest, ReLUAndSigmoid) {
     Matrix z = {{-2.0}, {0.0}, {3.0}};
@@ -41,10 +41,10 @@ TEST(DerivativeTest, ReLUAndSigmoid) {
     EXPECT_THROW(activations::derivative(Activation::Softmax, z), std::logic_error);
 }
 
-// ---------- Gradient check: the most important test ----------
+// Gradient check: the most important test 
 //
 // Backprop computes every weight's gradient with calculus.
-// Here we ALSO estimate it the slow, simple way:
+// Here we also estimate it the slow, simple way:
 //   nudge one weight up a tiny bit, nudge it down, and see how the loss changes.
 // If the two answers match, backprop is correct.
 
@@ -70,7 +70,7 @@ void checkGradients(Activation hidden) {
         const Matrix analyticB = layer.gradBiases();
 
         for (std::size_t r = 0; r < layer.outputSize(); ++r) {
-            // ---- each weight in this row ----
+            //  each weight in this row 
             for (std::size_t c = 0; c < layer.inputSize(); ++c) {
                 Matrix w = layer.weights();
                 const double original = w(r, c);
@@ -84,7 +84,7 @@ void checkGradients(Activation hidden) {
                 EXPECT_NEAR(analyticW(r, c), numeric, 1e-6)
                     << "weight (" << r << "," << c << ") in layer " << L;
             }
-            // ---- this row's bias ----
+            // this row's bias 
             Matrix b = layer.biases();
             const double original = b(r, 0);
             b(r, 0) = original + h; layer.setBiases(b);
@@ -99,12 +99,12 @@ void checkGradients(Activation hidden) {
     }
 }
 
-}  // namespace
+}  
 
 TEST(GradientCheck, SigmoidHiddenLayer) { checkGradients(Activation::Sigmoid); }
 TEST(GradientCheck, ReLUHiddenLayer) { checkGradients(Activation::ReLU); }
 
-// ---------- Gradient descent ----------
+
 
 TEST(GradientDescent, OneStepLowersTheLoss) {
     Network net({4, 6, 3}, 3);
@@ -128,7 +128,7 @@ TEST(GradientDescent, ZeroGradientsClearsTotals) {
     EXPECT_EQ(net.layers()[0].gradBiases(), Matrix::zeros(2, 1));
 }
 
-// ---------- Trainer ----------
+//  Trainer
 
 TEST(TrainerTest, LearnsASimplePattern) {
     // Tiny made-up task: the label is the position of the biggest input.

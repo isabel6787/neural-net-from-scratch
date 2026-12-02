@@ -4,6 +4,7 @@ build/
 data/
 #Saved models
 *.bin
+*.model
 #Settings from code editor(me)
 .vscode/
 .idea/
