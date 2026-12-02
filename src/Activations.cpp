@@ -1,5 +1,5 @@
 #include "Activations.h"
-
+#include <cmath>
 #include <cmath>
 
 namespace activations {
@@ -28,6 +28,16 @@ Matrix softmax(const Matrix& scores) {
     const double maxScore = scores(best / scores.cols(), best % scores.cols());
     Matrix shifted = scores.apply([maxScore](double v) { return std::exp(v - maxScore); });
     return shifted * (1.0 / shifted.sum());
+}
+
+Matrix derivative(Activation kind, const Matrix& z) {
+    switch (kind) {
+        case Activation::Sigmoid: return z.apply(sigmoidDerivative);
+        case Activation::ReLU:    return z.apply(reluDerivative);
+        case Activation::Softmax:
+            throw std::logic_error("Softmax derivative is handled together with the loss");
+    }
+    return z;  // unreachable
 }
 
 Matrix apply(Activation kind, const Matrix& z) {

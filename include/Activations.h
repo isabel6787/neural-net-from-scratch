@@ -23,4 +23,7 @@ Matrix softmax(const Matrix& scores);
 // Apply the chosen activation to a column of values.
 Matrix apply(Activation kind, const Matrix& z);
 
-}  // namespace activations
+// The slope of the activation at every value of z (Sigmoid and ReLU only).
+// Softmax is skipped: with cross-entropy loss its slope simplifies to (output - target).
+Matrix derivative(Activation kind, const Matrix& z);
+}  

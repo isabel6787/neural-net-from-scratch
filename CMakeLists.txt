@@ -1,7 +1,6 @@
 cmake_minimum_required(VERSION 3.14)
 project(NeuralNetFromScratch CXX)
 
-# Use C++17 for the whole project
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -10,7 +9,7 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
-# Show helpful warnings
+# Show warnings
 add_compile_options(-Wall -Wextra -Wpedantic)
 
 # Core library: all the neural network code lives here 
@@ -20,6 +19,8 @@ add_library(nn_core
   src/MnistLoader.cpp
   src/Layer.cpp
   src/Network.cpp
+  src/Loss.cpp
+  src/Trainer.cpp
 )
 target_include_directories(nn_core PUBLIC include)
 
@@ -42,6 +43,7 @@ add_executable(unit_tests
   tests/test_matrix.cpp
   tests/test_mnist_loader.cpp
   tests/test_network.cpp
+  tests/test_training.cpp
 )
 target_link_libraries(unit_tests PRIVATE nn_core GTest::gtest_main)
 

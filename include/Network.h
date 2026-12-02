@@ -29,6 +29,14 @@ public:
     // Fraction of samples the network gets right, from 0.0 to 1.0.
     double accuracy(const std::vector<Sample>& samples);
 
+
+    // Backpropagation for ONE sample. Call forward(image) first, then
+    // backward(output, label). Adds this sample's gradients to every layer's totals.
+    void backward(const Matrix& output, int label);
+
+    void zeroGradients();                                             // before each mini-batch
+    void applyGradients(double learningRate, std::size_t batchSize);  // after each mini-batch
+
     std::vector<Layer>& layers() { return layers_; }
     const std::vector<Layer>& layers() const { return layers_; }
 

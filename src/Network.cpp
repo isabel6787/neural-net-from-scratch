@@ -1,6 +1,7 @@
 #include "Network.h"
 
 #include <stdexcept>
+#include "Loss.h"
 
 Network::Network(const std::vector<std::size_t>& layerSizes, unsigned seed,
                  Activation hiddenActivation)
@@ -34,4 +35,30 @@ double Network::accuracy(const std::vector<Sample>& samples) {
         if (predict(s.image) == s.label) ++correct;
     }
     return static_cast<double>(correct) / static_cast<double>(samples.size());
+}
+
+void Network::backward(const Matrix& output, int label) {
+    // Step 1: the mistake at the output.
+    // With softmax + cross-entropy, the math simplifies to (what we said - what was right).
+    Matrix delta = output - loss::oneHot(label, output.rows());
+
+    // Step 2: walk backward through the layers, last to first.
+    for (std::size_t i = layers_.size(); i-- > 0;) {
+        Matrix blameForInput = layers_[i].backward(delta);
+        if (i > 0) {
+            // Turn "blame for the previous layer's output" into "blame for its z"
+            // by multiplying by the slope of its activation.
+            const Layer& previous = layers_[i - 1];
+            delta = blameForInput.hadamard(
+                activations::derivative(previous.activation(), previous.lastZ()));
+        }
+    }
+}
+
+void Network::zeroGradients() {
+    for (Layer& layer : layers_) layer.zeroGradients();
+}
+
+void Network::applyGradients(double learningRate, std::size_t batchSize) {
+    for (Layer& layer : layers_) layer.applyGradients(learningRate, batchSize);
 }
