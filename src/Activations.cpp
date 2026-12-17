@@ -1,6 +1,6 @@
 #include "Activations.h"
 #include <cmath>
-#include <cmath>
+#include <stdexcept>
 
 namespace activations {
 
